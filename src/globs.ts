@@ -127,6 +127,8 @@ export const GLOB_EXCLUDE: string[] = [
 
   // vite-plugin-uni-pages
   '**/uni-pages.d.ts',
+  // vite-plugin-uni-layouts
+  '**/uni-layouts.d.ts',
 
   '**/coverage',
   '**/fixtures',
