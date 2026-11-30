@@ -1,5 +1,5 @@
-import { pluginShell } from '../eslint'
 import { GLOB_SHELL } from '../globs'
+import { ensurePackages, interopDefault } from '../utils'
 import type { OptionsFiles, OptionsOverrides, TypedConfigItem } from '../types'
 
 /**
@@ -15,7 +15,7 @@ export interface ConfigShellOptions extends OptionsFiles, OptionsOverrides {
    * Shell dialect used to parse matching files
    * @default 'bash'
    */
-  language?: keyof typeof pluginShell.languages
+  language?: 'bash' | 'posix' | 'mksh'
 }
 
 /**
@@ -26,10 +26,14 @@ export interface ConfigShellOptions extends OptionsFiles, OptionsOverrides {
  * @param options - {@link ConfigShellOptions}
  * @returns ESLint configs
  */
-export const configShell = (
+export const configShell = async (
   options: ConfigShellOptions = {},
-): TypedConfigItem[] => {
+): Promise<TypedConfigItem[]> => {
   const { files = [GLOB_SHELL], language = 'bash' } = options
+
+  await ensurePackages(['@eslint/shell'])
+
+  const pluginShell = await interopDefault(import('@eslint/shell'))
 
   return [
     {

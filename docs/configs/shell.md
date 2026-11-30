@@ -9,7 +9,11 @@ sidebarDepth: 0
 
 - [@eslint/shell](https://github.com/eslint/shell)
 
-Disabled by default. Enable with `shell: true` to lint shell scripts using the recommended rules.
+Shell support is disabled by default. Install `@eslint/shell` and set `shell: true` to lint shell scripts using the recommended rules.
+
+```sh
+pnpm add -D @eslint/shell
+```
 
 The factory excludes these files from unscoped JavaScript rules and formatter bridges. Give custom rule configs an explicit `files` scope to apply them to shell scripts.
 

@@ -203,9 +203,6 @@ importers:
       '@eslint/markdown':
         specifier: ^9.0.0
         version: 9.0.0
-      '@eslint/shell':
-        specifier: ^0.1.2
-        version: 0.1.2
       '@html-eslint/eslint-plugin':
         specifier: ^0.68.0
         version: 0.68.0(eslint@10.16.0(jiti@2.7.0))
@@ -348,6 +345,9 @@ importers:
         specifier: ^2.1.0
         version: 2.1.0
     devDependencies:
+      '@eslint/shell':
+        specifier: ^0.1.2
+        version: 0.1.2
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11

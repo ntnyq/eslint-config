@@ -61,6 +61,7 @@
     "types:generate": "tsx scripts/generateType.ts"
   },
   "peerDependencies": {
+    "@eslint/shell": "^0.1.2",
     "@html-eslint/eslint-plugin": "^0.68.0",
     "@html-eslint/parser": "^0.68.0",
     "astro-eslint-parser": "^3.2.0",
@@ -74,6 +75,9 @@
     "svelte-eslint-parser": "^1.12.0"
   },
   "peerDependenciesMeta": {
+    "@eslint/shell": {
+      "optional": true
+    },
     "@html-eslint/eslint-plugin": {
       "optional": true
     },
@@ -111,7 +115,6 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
     "@eslint/markdown": "^9.0.0",
-    "@eslint/shell": "^0.1.2",
     "@ntnyq/utils": "^0.27.1",
     "@unocss/eslint-plugin": "^66.13.0",
     "@vitest/eslint-plugin": "^1.6.28",
@@ -151,6 +154,7 @@
     "yaml-eslint-parser": "^2.1.0"
   },
   "devDependencies": {
+    "@eslint/shell": "^0.1.2",
     "@types/node": "^26.6.11",
     "@typescript-eslint/types": "^8.74.0",
     "@typescript/native-preview": "npm:typescript@^7.0.2",

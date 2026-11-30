@@ -1,5 +1,5 @@
 import { Linter } from 'eslint'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { configShell, defineESLintConfig } from '../src'
 
 const linter = new Linter()
@@ -7,8 +7,8 @@ const linter = new Linter()
 describe('shell config', () => {
   it.each(['script.sh', 'script.bash'])(
     'should report and fix unquoted expansions in %s',
-    filename => {
-      const configs = configShell()
+    async filename => {
+      const configs = await configShell()
       const code = 'echo $HOME\n'
       const messages = linter.verify(code, configs, { filename })
       const result = linter.verifyAndFix(code, configs, { filename })
@@ -25,8 +25,8 @@ describe('shell config', () => {
     },
   )
 
-  it('should respect custom files and rule overrides', () => {
-    const configs = configShell({
+  it('should respect custom files and rule overrides', async () => {
+    const configs = await configShell({
       files: ['scripts/**/deploy'],
       overrides: {
         'shell/no-unquoted-expansions': 'off',
@@ -53,22 +53,38 @@ describe('shell config', () => {
     { language: 'bash', fatal: false },
     { language: 'posix', fatal: true },
     { language: 'mksh', fatal: false },
-  ] as const)('should parse the $language dialect', ({ language, fatal }) => {
-    const messages = linter.verify(
-      'values=(one two)\nprintf "%s\\n" "$values"\n',
-      configShell({ language }),
-      { filename: 'script.sh' },
-    )
+  ] as const)(
+    'should parse the $language dialect',
+    async ({ language, fatal }) => {
+      const messages = linter.verify(
+        'values=(one two)\nprintf "%s\\n" "$values"\n',
+        await configShell({ language }),
+        { filename: 'script.sh' },
+      )
 
-    expect(messages.some(message => message.fatal)).toBe(fatal)
-    expect(messages.filter(message => message.ruleId)).toEqual([])
-  })
+      expect(messages.some(message => message.fatal)).toBe(fatal)
+      expect(messages.filter(message => message.ruleId)).toEqual([])
+    },
+  )
 
-  it('should remain disabled unless enabled', async () => {
-    for (const shell of [undefined, false]) {
-      const configs = await defineESLintConfig({ shell })
+  it('should work without the Shell plugin unless enabled', async () => {
+    vi.resetModules()
+    vi.doMock('@eslint/shell', () => {
+      throw new Error('Shell plugin is unavailable')
+    })
 
-      expect(configs.some(config => config.name === 'ntnyq/shell')).toBe(false)
+    try {
+      const { defineESLintConfig } = await import('../src')
+
+      for (const shell of [undefined, false]) {
+        const configs = await defineESLintConfig({ shell })
+
+        expect(configs.some(config => config.name === 'ntnyq/shell')).toBe(
+          false,
+        )
+      }
+    } finally {
+      vi.doUnmock('@eslint/shell')
     }
   })
 
