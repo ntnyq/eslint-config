@@ -8,10 +8,10 @@
     "dev": "vitepress dev ."
   },
   "devDependencies": {
-    "@shikijs/transformers": "^4.6.0",
-    "@shikijs/vitepress-twoslash": "^4.6.0",
+    "@shikijs/transformers": "^4.6.1",
+    "@shikijs/vitepress-twoslash": "^4.6.1",
     "@vueuse/core": "^15.1.0",
-    "unocss": "^66.13.1",
+    "unocss": "^66.14.0",
     "unplugin-vue-components": "^32.1.0",
     "vite": "^8.4.1",
     "vitepress": "^2.0.0-alpha.21",
