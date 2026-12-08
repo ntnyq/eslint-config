@@ -11,6 +11,10 @@ sidebarDepth: 0
 - [eslint-plugin-vue](https://github.com/vuejs/eslint-plugin-vue)
 - [eslint-plugin-vue-perfectionist](https://github.com/ntnyq/eslint-plugin-vue-perfectionist)
 
+## Default Rules
+
+The Vue config enables `vue/no-deprecated-html-elements` at `error` severity. It reports deprecated HTML elements such as `<center>`, `<font>`, and `<marquee>`. PascalCase component tags such as `<Font>` are allowed. [Rule documentation](https://eslint.vuejs.org/rules/no-deprecated-html-elements.html)
+
 ## Options
 
 ### files

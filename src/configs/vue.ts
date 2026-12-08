@@ -210,6 +210,7 @@ const unCategorizedRules: TypedConfigItem['rules'] = {
   'vue/html-comment-indent': ['error', 2],
   'vue/next-tick-style': ['error', 'promise'],
   'vue/no-deprecated-delete-set': 'error',
+  'vue/no-deprecated-html-elements': 'error',
   'vue/no-deprecated-model-definition': [
     'error',
     {
