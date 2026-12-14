@@ -207,6 +207,7 @@ export const configUnicorn = (
         'unicorn/no-unnecessary-string-trim': 'error',
         'unicorn/no-unsafe-string-replacement': 'error',
         'unicorn/prefer-code-point': 'error',
+        'unicorn/prefer-string-coercion': 'error',
         'unicorn/prefer-string-pad-start-end': 'error',
         'unicorn/prefer-string-repeat': 'error',
         'unicorn/prefer-string-slice': 'error',
@@ -232,6 +233,7 @@ export const configUnicorn = (
         'unicorn/prefer-dom-node-remove': 'error',
         'unicorn/prefer-dom-node-text-content': 'error',
         'unicorn/prefer-modern-dom-apis': 'error',
+        'unicorn/prefer-named-character-references': 'error',
         'unicorn/prefer-query-selector': 'error',
         'unicorn/prefer-toggle-attribute': 'error',
         /**
@@ -283,6 +285,7 @@ export const configUnicorn = (
          * @pg Map
          */
         'unicorn/prefer-has-check': 'error',
+        'unicorn/prefer-map-get': 'error',
         /**
          * @pg Object
          */

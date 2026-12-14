@@ -282,6 +282,9 @@ describe('composer', () => {
       'unicorn/no-useless-set-construction': 'error',
       'unicorn/no-using-resource-escape': 'error',
       'unicorn/prefer-combined-guards': 'error',
+      'unicorn/prefer-map-get': 'error',
+      'unicorn/prefer-named-character-references': 'error',
+      'unicorn/prefer-string-coercion': 'error',
       'unicorn/prefer-temporal-conversion': 'error',
       'unicorn/prefer-then-catch': 'error',
     })
