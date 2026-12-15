@@ -9,7 +9,7 @@ sidebarDepth: 0
 
 - [@eslint/shell](https://github.com/eslint/shell)
 
-Shell support is disabled by default. Install `@eslint/shell` and set `shell: true` to lint shell scripts using the recommended rules.
+Shell support is disabled by default. Install `@eslint/shell` 0.2.0 or later and set `shell: true` to lint shell scripts using the recommended rules.
 
 ```sh
 pnpm add -D @eslint/shell
