@@ -2,7 +2,7 @@ packages:
   - docs
 
 overrides:
-  cross-spawn: ^7.1.2
+  cross-spawn: ^8.0.0
 
 patchedDependencies:
   eslint-typegen@2.3.2: patches/eslint-typegen@2.3.2.patch
