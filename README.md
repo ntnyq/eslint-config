@@ -25,7 +25,7 @@
 - 🚀 Works out of the box with ESLint flat config.
 - 🔍 Auto-detects and enables configs by your dependencies and file types.
 - 🧩 Covers common frontend files: TS, Vue SFC, JSON, Markdown, YAML, TOML.
-- 🎨 Keeps formatting tool friendly (Prettier or oxfmt).
+- 🎨 Prefers oxfmt and falls back to Prettier.
 - 📈 Supports scaling from single apps to monorepos.
 
 ## 📦 Install
@@ -181,12 +181,17 @@ export default defineESLintConfig({}, [
 
 ## 🎨 Formatter Integration
 
-Use one formatter strategy in a project:
+The preset uses oxfmt when installed and falls back to Prettier when available. If both are installed, set `oxfmt: false` to use Prettier.
 
-- Prettier path: install `prettier` and optional `@ntnyq/prettier-config`
-- Oxfmt path: install `oxfmt`
+### Oxfmt
+
+```shell
+pnpm add -D oxfmt
+```
 
 ### 💅 Prettier example
+
+The shared `@ntnyq/prettier-config` preset is optional.
 
 ```shell
 pnpm add -D prettier @ntnyq/prettier-config

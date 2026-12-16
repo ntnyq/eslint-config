@@ -14,12 +14,7 @@ No. Vue-related rules are only auto-enabled when Vue exists in dependencies, and
 
 ### Which formatter should I use?
 
-Use one formatter strategy per project:
-
-- Prettier stack: `prettier` (+ optional `@ntnyq/prettier-config`)
-- Oxfmt stack: `oxfmt`
-
-If both are installed, Prettier is used by default. To use oxfmt instead, disable Prettier in config (for example: `prettier: false`). Keeping only one formatter is the safest setup.
+The preset prefers [oxfmt](./configs/oxfmt) and falls back to [Prettier](./configs/prettier) when oxfmt is missing or disabled. If both are installed, use `defineESLintConfig({ oxfmt: false })` to select Prettier.
 
 ## Configuration
 

@@ -211,13 +211,31 @@ describe('composer', () => {
     }
   })
 
+  it.each([
+    { options: {}, formatter: 'oxfmt' },
+    { options: { oxfmt: true, prettier: true }, formatter: 'oxfmt' },
+    { options: { oxfmt: false }, formatter: 'prettier' },
+    { options: { oxfmt: false, prettier: false }, formatter: null },
+  ])(
+    'should select $formatter for $options',
+    async ({ options, formatter }) => {
+      const configs = await defineESLintConfig(options)
+
+      expect(configs.some(config => config.plugins?.oxfmt)).toBe(
+        formatter === 'oxfmt',
+      )
+      expect(configs.some(config => config.plugins?.prettier)).toBe(
+        formatter === 'prettier',
+      )
+    },
+  )
+
   it('should apply oxfmt ignores to the parser and formatter configs', async () => {
     const ignoredFile = '**/vendor/**'
     const configs = await defineESLintConfig({
       oxfmt: {
         ignores: [ignoredFile],
       },
-      prettier: false,
     })
     const oxfmtConfigs = configs.filter(item =>
       item.name?.startsWith('ntnyq/oxfmt/'),

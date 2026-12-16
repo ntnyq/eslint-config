@@ -5,6 +5,8 @@ sidebarDepth: 0
 
 # Prettier
 
+The preset uses Prettier when installed and [oxfmt](./oxfmt) is missing or disabled. If both are installed, set `oxfmt: false` to select Prettier.
+
 ## 🔌 Plugins
 
 - [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier)
@@ -46,6 +48,7 @@ Use this config in a typical frontend project by enabling it directly or adding 
 import { defineESLintConfig } from '@ntnyq/eslint-config'
 
 export default defineESLintConfig({
+  oxfmt: false,
   prettier: {
     severity: 'warn',
   },

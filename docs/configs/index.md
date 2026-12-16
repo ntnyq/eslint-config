@@ -39,8 +39,8 @@ This preset is modular. You can keep defaults, disable specific modules, or enab
 | [Test](./test)                       | Test file rules          | Auto (Vitest installed)     |
 | [Pinia](./pinia)                     | Pinia rules              | Auto (Pinia installed)      |
 | [UnoCSS](./unocss)                   | Utility class linting    | Auto (UnoCSS installed)     |
-| [Prettier](./prettier)               | Prettier bridge          | Auto (Prettier installed)   |
 | [Oxfmt](./oxfmt)                     | Oxfmt bridge             | Auto (oxfmt installed)      |
+| [Prettier](./prettier)               | Prettier bridge          | Auto (fallback for oxfmt)   |
 
 ## Optional Modules (Default Off)
 

@@ -39,7 +39,7 @@ features:
 
   - icon: 🎨
     title: Formatter Friendly
-    details: Works with either Prettier or oxfmt for clean and predictable workflows.
+    details: Prefers oxfmt and falls back to Prettier when oxfmt is missing or disabled.
 
   - icon: 🏢
     title: Monorepo Ready

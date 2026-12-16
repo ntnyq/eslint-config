@@ -66,8 +66,8 @@ pnpm lint
 - `typescript` enabled when TypeScript dependency exists
 - `test` enabled when Vitest dependency exists
 - `pinia` enabled when Pinia dependency exists
-- `prettier` enabled when Prettier dependency exists
 - `oxfmt` enabled when oxfmt dependency exists
+- `prettier` enabled when Prettier is installed and oxfmt is missing or disabled
 - `unocss` enabled when UnoCSS dependency exists
 
 You can always force behavior manually.
@@ -145,18 +145,18 @@ export default defineESLintConfig({}, [
 
 ## Formatter Integration
 
-Choose one formatter strategy for the project.
+If both formatters are installed, the preset uses oxfmt. Set `oxfmt: false` to use Prettier.
 
-### Prettier path
-
-```shell
-pnpm add -D prettier @ntnyq/prettier-config
-```
-
-### Oxfmt path
+### Oxfmt
 
 ```shell
 pnpm add -D oxfmt
+```
+
+### Prettier
+
+```shell
+pnpm add -D prettier @ntnyq/prettier-config
 ```
 
 VS Code minimal settings:
