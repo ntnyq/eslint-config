@@ -5,6 +5,8 @@ sidebarDepth: 0
 
 # Oxfmt
 
+The preset automatically enables oxfmt when installed. If both formatters are enabled, oxfmt takes precedence over [Prettier](./prettier).
+
 ## 🔌 Plugins
 
 - [eslint-plugin-oxfmt](https://github.com/ntnyq/eslint-plugin-oxfmt)

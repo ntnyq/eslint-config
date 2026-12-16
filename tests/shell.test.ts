@@ -91,7 +91,11 @@ describe('shell config', () => {
   it.each([false, true])(
     'should lint shell scripts with prettier %s',
     async prettier => {
-      const configs = await defineESLintConfig({ shell: true, prettier })
+      const configs = await defineESLintConfig({
+        shell: true,
+        oxfmt: !prettier,
+        prettier,
+      })
       const result = linter.verifyAndFix('echo $HOME\n', configs, {
         filename: 'scripts/build.sh',
       })

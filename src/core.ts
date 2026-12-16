@@ -130,8 +130,9 @@ export function defineESLintConfig(
   } = shareable
   const extraFileExtensions: string[] = [...shareableExtraFileExtensions]
 
-  // If either formatter config is enabled
-  const usingFormatter = enablePrettier || enableOxfmt
+  const useOxfmt = options.__DEV__ || !!enableOxfmt
+  const usePrettier = options.__DEV__ || (!useOxfmt && !!enablePrettier)
+  const usingFormatter = useOxfmt || usePrettier
 
   if (enableVue) {
     extraFileExtensions.push('.vue')
@@ -251,7 +252,7 @@ export function defineESLintConfig(
     configs.push(
       configVue({
         ecmaVersion,
-        usingFormatter: !!usingFormatter,
+        usingFormatter,
         typescript: !!enableTypeScript,
         ...vueOptions,
         overrides: getOverrides(options, 'vue'),
@@ -265,7 +266,7 @@ export function defineESLintConfig(
   if (enableYML) {
     configs.push(
       configYml({
-        usingFormatter: !!usingFormatter,
+        usingFormatter,
         ...resolveSubOptions(options, 'yml'),
         overrides: getOverrides(options, 'yml'),
       }),
@@ -284,7 +285,7 @@ export function defineESLintConfig(
   if (enableJSONC) {
     configs.push(
       configJsonc({
-        usingFormatter: !!usingFormatter,
+        usingFormatter,
         ...resolveSubOptions(options, 'jsonc'),
         overrides: getOverrides(options, 'jsonc'),
       }),
@@ -403,7 +404,6 @@ export function defineESLintConfig(
     )
   }
 
-  const useOxfmt = options.__DEV__ || (!enablePrettier && !!enableOxfmt)
   const [oxfmtParserConfig, ...oxfmtRuleConfigs] = configOxfmt({
     ...resolveSubOptions(options, 'oxfmt'),
     overrides: getOverrides(options, 'oxfmt'),
@@ -435,13 +435,14 @@ export function defineESLintConfig(
   }
 
   const formatterConfigs: TypedConfigItem[] = []
-  const prettierConfigs = configPrettier({
-    ...resolveSubOptions(options, 'prettier'),
-    overrides: getOverrides(options, 'prettier'),
-  })
 
-  if (options.__DEV__ || enablePrettier) {
-    formatterConfigs.push(...prettierConfigs)
+  if (usePrettier) {
+    formatterConfigs.push(
+      ...configPrettier({
+        ...resolveSubOptions(options, 'prettier'),
+        overrides: getOverrides(options, 'prettier'),
+      }),
+    )
   }
 
   if (useOxfmt) {
