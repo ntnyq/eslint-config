@@ -69,6 +69,7 @@ pnpm lint
 - `oxfmt` enabled when oxfmt dependency exists
 - `prettier` enabled when Prettier is installed and oxfmt is missing or disabled
 - `unocss` enabled when UnoCSS dependency exists
+- [`tailwind`](../configs/tailwind) enabled when `tailwindcss` or `@tailwindcss/vite` is installed
 
 You can always force behavior manually.
 

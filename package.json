@@ -67,6 +67,7 @@
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.4.0",
     "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-eslint-plugin": "^7.6.2",
     "eslint-plugin-pnpm": "^1.9.1",
     "eslint-plugin-svelte": "^3.24.1",
@@ -88,6 +89,9 @@
       "optional": true
     },
     "eslint-plugin-astro": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
       "optional": true
     },
     "eslint-plugin-eslint-plugin": {

@@ -32,6 +32,7 @@ import type {
   ConfigSpecialsOptions,
   ConfigSvelteOptions,
   ConfigSVGOOptions,
+  ConfigTailwindOptions,
   ConfigTestOptions,
   ConfigTomlOptions,
   ConfigTypeScriptOptions,
@@ -88,6 +89,7 @@ export interface ConfigOptions {
   regexp?: boolean | ConfigRegexpOptions
   sort?: boolean | ConfigSortOptions
   specials?: boolean | ConfigSpecialsOptions
+  tailwind?: boolean | ConfigTailwindOptions
   test?: boolean | ConfigTestOptions
   toml?: boolean | ConfigTomlOptions
   typescript?: boolean | ConfigTypeScriptOptions

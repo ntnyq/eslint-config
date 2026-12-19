@@ -29,6 +29,12 @@ export const hasShadcnVue: ExistChecker = () =>
   isPackageExists('clsx')
 
 /**
+ * Check whether Tailwind CSS or its Vite plugin is available.
+ */
+export const hasTailwind: ExistChecker = () =>
+  isPackageExists('tailwindcss') || isPackageExists('@tailwindcss/vite')
+
+/**
  * Check whether UnoCSS runtime packages are available.
  */
 export const hasUnoCSS: ExistChecker = () =>

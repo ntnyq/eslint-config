@@ -38,6 +38,7 @@ This preset is modular. You can keep defaults, disable specific modules, or enab
 | [Specials](./specials)               | Special-file rules       | Default On                  |
 | [Test](./test)                       | Test file rules          | Auto (Vitest installed)     |
 | [Pinia](./pinia)                     | Pinia rules              | Auto (Pinia installed)      |
+| [Tailwind CSS](./tailwind)           | Utility class linting    | Auto (Tailwind CSS)         |
 | [UnoCSS](./unocss)                   | Utility class linting    | Auto (UnoCSS installed)     |
 | [Oxfmt](./oxfmt)                     | Oxfmt bridge             | Auto (oxfmt installed)      |
 | [Prettier](./prettier)               | Prettier bridge          | Auto (fallback for oxfmt)   |

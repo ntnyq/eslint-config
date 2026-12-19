@@ -34,6 +34,7 @@ import {
   configSpecials,
   configSvelte,
   configSVGO,
+  configTailwind,
   configTest,
   configToml,
   configTypeScript,
@@ -49,6 +50,7 @@ import {
   hasOxfmt,
   hasPinia,
   hasPrettier,
+  hasTailwind,
   hasTypeScript,
   hasUnoCSS,
   hasVitest,
@@ -87,6 +89,7 @@ export function defineESLintConfig(
     vue: enableVue = hasVue(),
     pinia: enablePinia = hasPinia(),
     test: enableTest = hasVitest(),
+    tailwind: enableTailwind = hasTailwind(),
     unocss: enableUnoCSS = hasUnoCSS(),
     typescript: enableTypeScript = shareable.typescript ?? hasTypeScript(),
     oxfmt: enableOxfmt = hasOxfmt(),
@@ -330,6 +333,31 @@ export function defineESLintConfig(
 
   if (enableTest) {
     configs.push(configTest(resolveSubOptions(options, 'test')))
+  }
+
+  if (enableTailwind) {
+    const overrides = { ...getOverrides(options, 'tailwind') }
+    const duplicateRule = overrides['better-tailwindcss/no-duplicate-classes']
+    const severity = Array.isArray(duplicateRule)
+      ? duplicateRule[0]
+      : duplicateRule
+
+    // Avoid duplicate reports only within the Tailwind file scope.
+    if (
+      enableVue &&
+      severity !== 'off' &&
+      severity !== 0 &&
+      getOverrides(options, 'vue')['vue/no-duplicate-class-names'] === undefined
+    ) {
+      overrides['vue/no-duplicate-class-names'] ??= 'off'
+    }
+
+    configs.push(
+      configTailwind({
+        ...resolveSubOptions(options, 'tailwind'),
+        overrides,
+      }),
+    )
   }
 
   if (enableUnoCSS) {

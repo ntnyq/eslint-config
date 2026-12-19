@@ -484,6 +484,48 @@ describe('composer', () => {
 })
 
 describe('ensurePackages', () => {
+  it.each(['tailwindcss', '@tailwindcss/vite'])(
+    'should prompt for missing Tailwind packages when detecting %s',
+    async dependency => {
+      enableInteractiveInstallFlow()
+
+      const confirm = vi.fn().mockResolvedValue(true)
+      const installPackage = vi.fn()
+
+      vi.doMock(import('local-pkg'), async importOriginal => ({
+        ...(await importOriginal()),
+        isPackageExists(name) {
+          return name === '@ntnyq/eslint-config' || name === dependency
+        },
+      }))
+      vi.doMock('@clack/prompts', () => ({
+        confirm,
+        isCancel: () => false,
+      }))
+      vi.doMock('@antfu/install-pkg', () => ({
+        installPackage,
+      }))
+
+      const { defineESLintConfig } = await import('../src')
+
+      await defineESLintConfig({ tailwind: false })
+      expect(confirm).not.toHaveBeenCalled()
+
+      const configs = await defineESLintConfig()
+      const missing = ['eslint-plugin-better-tailwindcss']
+
+      if (dependency === '@tailwindcss/vite') {
+        missing.push('tailwindcss')
+      }
+
+      expect(configs.some(item => item.name === 'ntnyq/tailwind')).toBe(true)
+      expect(confirm).toHaveBeenCalledOnce()
+      expect(installPackage).toHaveBeenCalledExactlyOnceWith(missing, {
+        dev: true,
+      })
+    },
+  )
+
   it('should serialize optional installs from the factory and continue after failure or cancellation', async () => {
     enableInteractiveInstallFlow()
 

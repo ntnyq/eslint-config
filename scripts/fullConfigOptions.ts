@@ -14,6 +14,7 @@ export const FULL_CONFIG_OPTIONS: ConfigOptions = {
   },
   svelte: true,
   svgo: true,
+  tailwind: true,
   test: {
     vitest: true,
   },
