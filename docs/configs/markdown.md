@@ -11,6 +11,8 @@ sidebarDepth: 0
 
 Markdown fences use the parser and lint rules for their file extensions. Type-aware checks and unused-import checks are disabled for snippets by default. The configured formatter can still format the Markdown document.
 
+Markdown text allows full-width spaces (U+3000). The `no-irregular-whitespace` rule is disabled for the document itself. Fenced code blocks follow their language-specific rules.
+
 ## Options
 
 ### files

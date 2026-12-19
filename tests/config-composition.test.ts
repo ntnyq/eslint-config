@@ -85,6 +85,25 @@ describe('config composition', () => {
     })
   })
 
+  it('should allow full-width spaces in Markdown text and check them in code blocks', async () => {
+    const configs = await defineESLintConfig({ oxfmt: false, prettier: false })
+    const markdown = [
+      '示例\u{3000}文本',
+      '',
+      '```js',
+      'const value\u{3000}= 1',
+      '```',
+    ].join('\n')
+
+    const messages = linter.verify(markdown, configs, {
+      filename: 'example.md',
+    })
+
+    expect(messages).toMatchObject([
+      { line: 4, ruleId: 'no-irregular-whitespace' },
+    ])
+  })
+
   it('should lint Markdown code blocks and format the Markdown document', async () => {
     const code = [
       '#  Example',

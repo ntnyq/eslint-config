@@ -72,6 +72,9 @@ export const configMarkdown = (
       languageOptions: {
         parser: parserPlain,
       },
+      rules: {
+        'no-irregular-whitespace': 'off',
+      },
     },
 
     {
