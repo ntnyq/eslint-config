@@ -217,6 +217,7 @@ const unCategorizedRules: TypedConfigItem['rules'] = {
       allowVue3Compat: true,
     },
   ],
+  'vue/no-dollar-el': 'error',
   'vue/no-duplicate-attr-inheritance': [
     'error',
     {
